@@ -27,5 +27,21 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "docs/desktop.png",
+      "sizes": "1280x1525",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Habit list on a wide screen"
+    },
+    {
+      "src": "docs/screenshot-narrow.png",
+      "sizes": "390x895",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Habit list on a phone"
+    }
   ]
 }

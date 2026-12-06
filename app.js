@@ -5,6 +5,23 @@
 (function () {
   'use strict';
 
+  // Optional. http and https only, so opening index.html as a file stays quiet.
+  // After one successful visit the worker can load the page offline.
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+    try {
+      navigator.serviceWorker.register('./sw.js', {
+        scope: './',
+        updateViaCache: 'none'
+      }).catch(function () {});
+    } catch (error) {
+      // A blocked worker must not stop the page from running.
+    }
+  }
+
+  registerServiceWorker();
+
   var STORAGE_KEY = 'habit-streak-tracker';
   var NAME_LIMIT = 60;
   var IMPORT_LIMIT = 2000000;

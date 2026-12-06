@@ -19,6 +19,7 @@ Check a habit off each day and keep the streak going, right in your browser.
 - Save automatically in this browser
 - Export and import a JSON backup
 - Works on a phone or a desktop, in light or dark
+- Installs on a home screen, and works offline after the first visit
 
 Dates follow your local time zone. Just after midnight is a new day. If today is not checked yet, yesterday still counts. A day you skip, once it is over, ends the current streak. The best streak stays.
 
@@ -27,6 +28,8 @@ Dates follow your local time zone. Just after midnight is a new day. If today is
 Open `index.html` in a browser, or use the hosted site:
 
 <https://nohatenate.github.io/habit-streak-tracker/>
+
+To install it on a home screen, open the hosted site and choose **Install app** or **Add to Home Screen** in the browser menu.
 
 1. Type a habit and add it.
 2. Press **Mark today done** when you follow through. Press it again to undo.
@@ -75,7 +78,7 @@ Issues and pull requests are welcome.
 2. Open `index.html` in a browser and try the change.
 3. If you change streak behavior, update `streak.test.js` and run `node --test`.
 
-Please keep the project dependency-free and easy to read.
+Please keep the project dependency-free and easy to read. More detail is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

@@ -6,6 +6,10 @@ Check a habit off each day and keep the streak going, right in your browser.
 
 <https://nohatenate.github.io/habit-streak-tracker/>
 
+![Habit Streak Tracker on a desktop, with Read 20 minutes, Drink water, and Walk and their recent check-ins](docs/desktop.png)
+
+![Habit Streak Tracker on a phone, with Read 20 minutes, Drink water, and Walk and their recent check-ins](docs/mobile.png)
+
 ## Features
 
 - Add a habit, rename it, or delete it

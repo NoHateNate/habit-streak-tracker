@@ -67,7 +67,7 @@ describe('service worker', function () {
   const source = read('sw.js').toString('utf8');
 
   it('precaches the app shell and drops old caches when it activates', function () {
-    assert.match(source, /habit-streak-tracker-v1/);
+    assert.match(source, /habit-streak-tracker-v2/);
     assert.match(source, /addEventListener\('activate'/);
     assert.match(source, /caches\.delete/);
     assert.match(source, /cache\.addAll\(SHELL\)/);
@@ -80,6 +80,24 @@ describe('service worker', function () {
       const relative = quoted.slice(3, -1);
       assert.equal(fs.existsSync(path.join(root, relative)), true, relative);
     });
+  });
+});
+
+describe('install screenshots', function () {
+  it('gives desktop and phone images inside the size rules', function () {
+    const manifest = JSON.parse(read('manifest.webmanifest').toString('utf8'));
+    const shots = manifest.screenshots;
+    assert.equal(shots.length, 2);
+    shots.forEach(function (shot) {
+      const size = pngSize(shot.src);
+      assert.equal(size.width + 'x' + size.height, shot.sizes, shot.src);
+      const longSide = Math.max(size.width, size.height);
+      const shortSide = Math.min(size.width, size.height);
+      assert.ok(shortSide >= 320 && longSide <= 3840, shot.src);
+      assert.ok(longSide / shortSide <= 2.3, shot.src);
+    });
+    assert.equal(shots[0].form_factor, 'wide');
+    assert.equal(shots[1].form_factor, 'narrow');
   });
 });
 

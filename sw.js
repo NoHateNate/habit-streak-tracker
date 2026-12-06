@@ -4,7 +4,7 @@
 // and under a GitHub Pages /repo/ path. Bump CACHE when a precached file
 // should replace an older copy for someone who is offline.
 
-var CACHE = 'habit-streak-tracker-v1';
+var CACHE = 'habit-streak-tracker-v2';
 
 var SHELL = [
   './',
@@ -17,7 +17,9 @@ var SHELL = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './docs/desktop.png',
+  './docs/screenshot-narrow.png'
 ];
 
 var WORKER_PATH = new URL('./sw.js', self.location.href).pathname;

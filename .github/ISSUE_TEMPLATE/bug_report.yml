@@ -1,0 +1,44 @@
+name: Bug report
+description: Report something that does not work
+title: ""
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Habits stay on your device. A report does not include them unless you choose to paste an export.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome
+        - Edge
+        - Firefox
+        - Safari
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Optional. Leave out personal details.
+    validations:
+      required: false

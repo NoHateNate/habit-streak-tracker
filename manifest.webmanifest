@@ -1,0 +1,47 @@
+{
+  "name": "Habit Streak Tracker",
+  "short_name": "Habit Streak",
+  "description": "Track daily habits and streaks in your browser. Your data stays on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3efe4",
+  "theme_color": "#0f6b43",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "docs/desktop.png",
+      "sizes": "1280x1525",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Habit list on a wide screen"
+    },
+    {
+      "src": "docs/screenshot-narrow.png",
+      "sizes": "390x895",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Habit list on a phone"
+    }
+  ]
+}

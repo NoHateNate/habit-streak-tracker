@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Track daily habits and streaks in your browser. Your data stays on your device.">
+  <title>Habit Streak Tracker</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <img class="mark" src="favicon.svg" alt="" width="44" height="44">
+      <div class="brand-copy">
+        <h1>Habit Streak Tracker</h1>
+        <p class="tagline">One check a day. Miss a day and the current streak ends.</p>
+      </div>
+    </header>
+
+    <main id="content" tabindex="-1">
+      <noscript class="noscript">
+        <p>This app needs JavaScript. Habits are stored in your browser, not on a server.</p>
+      </noscript>
+
+      <form id="add-form" class="add-form">
+        <label for="habit-name">New habit</label>
+        <input id="habit-name" name="habit" type="text" maxlength="60" required autocomplete="off" placeholder="e.g. Morning walk" enterkeyhint="done">
+        <button type="submit" class="primary" id="add-button">Add habit</button>
+      </form>
+
+      <div class="toolbar">
+        <div id="range-group" class="segment" role="group" aria-label="Days to show">
+          <button type="button" data-range="7" aria-pressed="true">7 days</button>
+          <button type="button" data-range="30" aria-pressed="false">30 days</button>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="secondary" id="export-btn">Export<span class="sr-only"> habits as JSON</span></button>
+          <button type="button" class="secondary" id="import-btn">Import<span class="sr-only"> habits from a JSON file</span></button>
+          <input id="import-file" class="sr-only" type="file" accept="application/json,.json" tabindex="-1" aria-label="Import habit file">
+        </div>
+      </div>
+
+      <div id="import-banner" class="banner" hidden></div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="legend" class="legend" hidden>Squares run from oldest to newest. A ring marks today. Select a day to check or uncheck it.</p>
+      <p id="empty" class="empty" hidden><strong>No habits yet</strong> Add one above. Each day you check in grows its streak.</p>
+      <ul id="habits" class="habits" aria-label="Your habits"></ul>
+    </main>
+
+    <footer class="site-footer">
+      <p>Habits are saved in this browser only. Export a JSON file if you want a backup.</p>
+    </footer>
+  </div>
+  <script src="streak.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 // and under a GitHub Pages /repo/ path. Bump CACHE when a precached file
 // should replace an older copy for someone who is offline.
 
-var CACHE = 'habit-streak-tracker-v2';
+var CACHE = 'habit-streak-tracker-v3';
 
 var SHELL = [
   './',

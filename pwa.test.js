@@ -67,7 +67,7 @@ describe('service worker', function () {
   const source = read('sw.js').toString('utf8');
 
   it('precaches the app shell and drops old caches when it activates', function () {
-    assert.match(source, /habit-streak-tracker-v2/);
+    assert.match(source, /habit-streak-tracker-v3/);
     assert.match(source, /addEventListener\('activate'/);
     assert.match(source, /caches\.delete/);
     assert.match(source, /cache\.addAll\(SHELL\)/);

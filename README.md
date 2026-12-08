@@ -2,6 +2,8 @@
 
 Check a habit off each day and keep the streak going, right in your browser.
 
+Privacy: runs 100% in your browser. No account, no tracking, and your data never leaves your device. Anything saved is stored only in this browser.
+
 ## Live demo
 
 <https://nohatenate.github.io/habit-streak-tracker/>

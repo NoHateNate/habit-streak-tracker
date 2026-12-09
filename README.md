@@ -20,7 +20,7 @@ Privacy: runs 100% in your browser. No account, no tracking, and your data never
 - Scan the last 7 or 30 days, and fix a day you missed
 - Save automatically in this browser
 - Export and import a JSON backup
-- Works on a phone or a desktop, in light or dark
+- Works on a phone or a desktop, in light or dark, and remembers which you pick
 - Installs on a home screen, and works offline after the first visit
 
 Dates follow your local time zone. Just after midnight is a new day. If today is not checked yet, yesterday still counts. A day you skip, once it is over, ends the current streak. The best streak stays.
@@ -62,7 +62,9 @@ Habits stay in your browser (`localStorage`, under the key `habit-streak-tracker
 
 ## Tech
 
-HTML, CSS, and JavaScript. No framework, no build step, and no dependencies. `streak.js` holds the date and streak rules. `app.js` is the page. The colors follow `prefers-color-scheme`.
+HTML, CSS, and JavaScript. No framework, no build step, and no dependencies. `streak.js` holds the date and streak rules. `app.js` is the page. `theme.css` and `theme.js` are the shared look: light and dark follow the system, and the header button stores a choice in this browser under the key `theme`. Habits stay under `habit-streak-tracker`.
+
+Inter is a Latin subset, self-hosted as `fonts/inter-latin.woff2`. The SIL Open Font License is in [fonts/OFL.txt](fonts/OFL.txt).
 
 Check the streak rules with Node (nothing to install):
 

@@ -1,12 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .tile { fill: #0f6b43; }
-    .tick { stroke: #ffffff; }
-    @media (prefers-color-scheme: dark) {
-      .tile { fill: #5dce96; }
-      .tick { stroke: #062215; }
-    }
-  </style>
-  <rect class="tile" width="32" height="32" rx="8"/>
-  <path class="tick" d="M8 16.6 13.2 21.6 24 10.4" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="32" height="32" rx="8" fill="#3a42c5"/>
+  <rect x="6.25" y="17.5" width="5" height="7" rx="1.4" fill="#c9cdf6"/>
+  <rect x="13.5" y="12.5" width="5" height="12" rx="1.4" fill="#ffffff"/>
+  <rect x="20.75" y="7.5" width="5" height="17" rx="1.4" fill="#ffffff"/>
 </svg>

@@ -4,15 +4,20 @@
 // and under a GitHub Pages /repo/ path. Bump CACHE when a precached file
 // should replace an older copy for someone who is offline.
 
-var CACHE = 'habit-streak-tracker-v3';
+var CACHE = 'habit-streak-tracker-v4';
 
 var SHELL = [
   './',
   './index.html',
+  './theme.css',
+  './theme.js',
   './styles.css',
   './app.js',
   './streak.js',
   './favicon.svg',
+  './logo.svg',
+  './fonts/inter-latin.woff2',
+  './og.png',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

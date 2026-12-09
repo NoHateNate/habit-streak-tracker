@@ -37,8 +37,8 @@ describe('web app manifest', function () {
   });
 
   it('matches the page colors', function () {
-    assert.equal(manifest.background_color, '#f3efe4');
-    assert.equal(manifest.theme_color, '#0f6b43');
+    assert.equal(manifest.background_color, '#f4f6fb');
+    assert.equal(manifest.theme_color, '#f4f6fb');
   });
 
   it('points at PNG icons that exist at the declared size', function () {
@@ -67,7 +67,7 @@ describe('service worker', function () {
   const source = read('sw.js').toString('utf8');
 
   it('precaches the app shell and drops old caches when it activates', function () {
-    assert.match(source, /habit-streak-tracker-v3/);
+    assert.match(source, /habit-streak-tracker-v4/);
     assert.match(source, /addEventListener\('activate'/);
     assert.match(source, /caches\.delete/);
     assert.match(source, /cache\.addAll\(SHELL\)/);

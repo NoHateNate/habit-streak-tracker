@@ -440,8 +440,12 @@
 
     var rangeButtons = els.rangeGroup.querySelectorAll('[data-range]');
     for (var i = 0; i < rangeButtons.length; i += 1) {
-      var on = Number(rangeButtons[i].dataset.range) === state.range;
-      rangeButtons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      var button = rangeButtons[i];
+      var range = Number(button.dataset.range);
+      button.setAttribute('aria-pressed', range === state.range ? 'true' : 'false');
+      if (range === 7 || range === 30) {
+        button.setAttribute('aria-label', 'Show last ' + range + ' days');
+      }
     }
 
     renderBanner();

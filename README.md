@@ -33,7 +33,7 @@ Open `index.html` in a browser, or use the hosted site:
 
 To install it on a home screen, open the hosted site and choose **Install app** or **Add to Home Screen** in the browser menu.
 
-1. Type a habit and add it.
+1. Type a habit and add it. Press **N** outside a text field to focus **New habit**. Uncheck **N shortcut** to turn it off in this browser.
 2. Press **Mark today done** when you follow through. Press it again to undo.
 3. Come back tomorrow. The squares show older days too. Select one to check or uncheck it.
 4. Switch between **7 days** and **30 days**.

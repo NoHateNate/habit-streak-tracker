@@ -1,7 +1,7 @@
 'use strict';
 
 // Run with: node --test
-// Checks the 7/30 day toggle exposes which range is active.
+// Checks the 7/30 day toggle and the new habit shortcut.
 // No packages to install. A small DOM stand-in loads app.js.
 
 const fs = require('node:fs');
@@ -92,6 +92,10 @@ function createElement(tag) {
     return Object.prototype.hasOwnProperty.call(el.attrs, name) ? el.attrs[name] : null;
   };
 
+  el.removeAttribute = function (name) {
+    delete el.attrs[name];
+  };
+
   el.addEventListener = function (type, fn) {
     if (!el.listeners[type]) el.listeners[type] = [];
     el.listeners[type].push(fn);
@@ -159,7 +163,7 @@ function click(target) {
 }
 
 // Loads the real page script against the buttons and a saved state.
-function boot(saved) {
+function boot(saved, store = new Map()) {
   const document = {
     listeners: Object.create(null),
     activeElement: null,
@@ -214,6 +218,7 @@ function boot(saved) {
   body.append(
     control('add-form', 'form'),
     control('habit-name', 'input'),
+    control('habit-shortcut', 'input'),
     group,
     control('export-btn', 'button'),
     control('import-btn', 'button'),
@@ -225,7 +230,6 @@ function boot(saved) {
     control('habits', 'ul')
   );
 
-  const store = new Map();
   if (saved) store.set('habit-streak-tracker', JSON.stringify(saved));
   const localStorage = {
     getItem: function (key) {
@@ -249,7 +253,7 @@ function boot(saved) {
 
   vm.runInContext(read('app.js'), context, { filename: 'app.js' });
 
-  return { seven: seven, thirty: thirty, store: store };
+  return { seven: seven, thirty: thirty, store: store, document: document };
 }
 
 function pressed(button) {
@@ -307,5 +311,68 @@ describe('range toggle state', function () {
     assert.equal(pressed(page.seven), 'false');
     assert.equal(pressed(page.thirty), 'true');
     assert.equal(label(page.thirty), 'Show last 30 days');
+  });
+});
+
+describe('new habit shortcut', function () {
+  function press(page, key, options) {
+    const event = {
+      key: key,
+      target: page.document.activeElement,
+      defaultPrevented: false,
+      preventDefault: function () { this.defaultPrevented = true; },
+      ...options
+    };
+    page.document.listeners.keydown.forEach(function (listener) { listener(event); });
+    return event.defaultPrevented;
+  }
+
+  it('focuses New habit without typing the shortcut, submitting, or clearing a draft', function () {
+    const page = boot(null);
+    const input = page.document.getElementById('habit-name');
+    input.value = 'Read';
+    for (const key of ['n', 'N']) {
+      page.seven.focus();
+      assert.equal(press(page, key), true);
+      assert.equal(page.document.activeElement, input);
+      assert.equal(input.value, 'Read');
+      assert.equal(page.store.has('habit-streak-tracker'), false);
+    }
+  });
+
+  it('leaves ordinary typing, other shortcuts, and composition alone', function () {
+    const page = boot(null);
+    for (const target of [page.document.getElementById('habit-name'), createElement('input'),
+      createElement('textarea'), createElement('select'), { isContentEditable: true }]) {
+      page.document.activeElement = target;
+      assert.equal(press(page, 'n'), false);
+      assert.equal(page.document.activeElement, target);
+    }
+    page.thirty.focus();
+    for (const flag of ['ctrlKey', 'metaKey', 'altKey', 'shiftKey', 'isComposing', 'repeat']) {
+      assert.equal(press(page, 'n', { [flag]: true }), false, flag);
+    }
+    press(page, 'n', { defaultPrevented: true });
+    assert.equal(press(page, 'x'), false);
+    assert.equal(page.document.activeElement, page.thirty);
+  });
+
+  it('can be switched off across visits and switched back on', function () {
+    const page = boot(null);
+    function toggle(view, enabled) {
+      const control = view.document.getElementById('habit-shortcut');
+      control.checked = enabled;
+      control.listeners.change.forEach(function (listener) { listener(); });
+    }
+    toggle(page, false);
+    const next = boot(null, page.store);
+    const input = next.document.getElementById('habit-name');
+    assert.equal(input.getAttribute('aria-keyshortcuts'), null);
+    assert.equal(press(next, 'n'), false);
+    assert.equal(next.document.activeElement, next.document.body);
+    toggle(next, true);
+    assert.equal(input.getAttribute('aria-keyshortcuts'), 'N');
+    assert.equal(press(next, 'n'), true);
+    assert.equal(next.document.activeElement, input);
   });
 });

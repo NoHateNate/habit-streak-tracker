@@ -60,7 +60,13 @@
         </noscript>
 
         <form id="add-form" class="add-form">
-          <label for="habit-name">New habit</label>
+          <div class="add-heading">
+            <label for="habit-name">New habit</label>
+            <label class="shortcut">
+              <input id="habit-shortcut" type="checkbox" checked>
+              <span><kbd>N</kbd> shortcut<span class="sr-only"> for New habit</span></span>
+            </label>
+          </div>
           <input id="habit-name" name="habit" type="text" maxlength="60" required autocomplete="off" placeholder="e.g. Morning walk" enterkeyhint="done">
           <button type="submit" class="primary" id="add-button">Add habit</button>
         </form>

@@ -23,6 +23,7 @@
   registerServiceWorker();
 
   var STORAGE_KEY = 'habit-streak-tracker';
+  var SHORTCUT_KEY = 'habit-streak-tracker-shortcut';
   var NAME_LIMIT = 60;
   var IMPORT_LIMIT = 2000000;
 
@@ -49,6 +50,7 @@
   function init() {
     els.form = document.querySelector('#add-form');
     els.nameInput = document.querySelector('#habit-name');
+    els.shortcut = document.querySelector('#habit-shortcut');
     els.rangeGroup = document.querySelector('#range-group');
     els.exportBtn = document.querySelector('#export-btn');
     els.importBtn = document.querySelector('#import-btn');
@@ -160,6 +162,7 @@
     els.list.addEventListener('click', onListClick);
     els.list.addEventListener('submit', onRenameSubmit);
     els.list.addEventListener('input', onRenameInput);
+    bindShortcut();
     document.addEventListener('keydown', onKeyDown);
   }
 
@@ -266,7 +269,39 @@
     event.target.setCustomValidity('');
   }
 
+  function bindShortcut() {
+    if (!els.shortcut) return;
+    function updateHint() {
+      if (els.shortcut.checked) els.nameInput.setAttribute('aria-keyshortcuts', 'N');
+      else els.nameInput.removeAttribute('aria-keyshortcuts');
+    }
+    try {
+      els.shortcut.checked = localStorage.getItem(SHORTCUT_KEY) !== 'off';
+    } catch (error) {
+      // Use the checkbox's initial value when storage is unavailable.
+    }
+    updateHint();
+    els.shortcut.addEventListener('change', function () {
+      updateHint();
+      try {
+        localStorage.setItem(SHORTCUT_KEY, els.shortcut.checked ? 'on' : 'off');
+      } catch (error) {
+        // The choice still works for this visit.
+      }
+    });
+  }
+
   function onKeyDown(event) {
+    if (event.key === 'n' || event.key === 'N') {
+      if (!els.shortcut || !els.shortcut.checked || event.defaultPrevented || event.isComposing || event.repeat) return;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      var target = event.target;
+      if (target.isContentEditable || target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' || target.tagName === 'SELECT') return;
+      event.preventDefault();
+      els.nameInput.focus();
+      return;
+    }
     if (event.key !== 'Escape') return;
     if (editingId) {
       var renameId = editingId;

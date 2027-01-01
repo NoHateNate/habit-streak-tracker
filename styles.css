@@ -18,6 +18,37 @@
   display: grid;
   gap: var(--space-4);
   align-content: start;
+  position: relative;
+}
+
+:root[data-theme="dark"] .hero {
+  padding: 0.75rem 0.85rem;
+}
+
+:root[data-theme="dark"] .hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--radius-xl);
+  background: rgba(11, 6, 29, 0.42);
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero {
+    padding: 0.75rem 0.85rem;
+  }
+
+  :root:not([data-theme="light"]) .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: var(--radius-xl);
+    background: rgba(11, 6, 29, 0.42);
+    pointer-events: none;
+  }
 }
 
 .hero-lead {
@@ -60,20 +91,20 @@
 
 :root[data-theme="dark"] .app-panel {
   background:
-    linear-gradient(180deg, rgba(186, 160, 255, 0.10), transparent 5.5rem),
+    linear-gradient(180deg, rgba(255, 201, 60, 0.10), transparent 5.5rem),
     var(--color-surface);
   box-shadow:
-    inset 0 1px 0 rgba(226, 214, 255, 0.18),
+    inset 0 1px 0 rgba(255, 201, 60, 0.22),
     var(--shadow-md);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .app-panel {
     background:
-      linear-gradient(180deg, rgba(186, 160, 255, 0.10), transparent 5.5rem),
+      linear-gradient(180deg, rgba(255, 201, 60, 0.10), transparent 5.5rem),
       var(--color-surface);
     box-shadow:
-      inset 0 1px 0 rgba(226, 214, 255, 0.18),
+      inset 0 1px 0 rgba(255, 201, 60, 0.22),
       var(--shadow-md);
   }
 }
@@ -308,17 +339,26 @@ button.danger-text:hover {
   color: var(--color-danger);
 }
 
+button.secondary {
+  border-color: color-mix(in srgb, var(--color-secondary) 55%, var(--color-line));
+}
+
+button.secondary:hover {
+  border-color: var(--color-secondary);
+  background: var(--color-secondary-soft);
+}
+
 button.danger {
   border-color: transparent;
   background: var(--color-danger);
-  color: var(--color-on-accent);
+  color: var(--color-on-danger);
   font-weight: var(--weight-semibold);
 }
 
 button.danger:hover {
   border-color: transparent;
   background: color-mix(in srgb, var(--color-danger) 86%, var(--color-ink));
-  color: var(--color-on-accent);
+  color: var(--color-on-danger);
 }
 
 button.today {

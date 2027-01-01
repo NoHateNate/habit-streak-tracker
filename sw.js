@@ -23,6 +23,8 @@ var SHELL = [
   './icon-512.png',
   './icon-maskable-512.png',
   './apple-touch-icon.png',
+  './assets/glow-band.png',
+  './assets/glow-phone.png',
   './docs/desktop.png',
   './docs/screenshot-narrow.png'
 ];
